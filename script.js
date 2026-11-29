@@ -139,10 +139,10 @@
       },
       {
         id: 'person-vance',
-        label: 'Mudasir Reyaz',
+        label: 'Alex Morgan',
         category: 'Person',
         uri: 'urn:lifegraph:person:7722',
-        description: 'Lead Graph Architect & Distributed Systems Scientist',
+        description: 'Graph Researcher focused on distributed systems',
         vectorWeight: 0.965,
         attributes: { role: 'Architect', team: 'Core Systems', clearance: 'Level 5' }
       },
