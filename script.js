@@ -1576,12 +1576,8 @@
     },
 
     bindUserProfileMenu() {
-      const profileBtn = document.getElementById('user-profile-button');
-      if (!profileBtn) return;
-
-      profileBtn.addEventListener('click', () => {
-        this.showToast('Logged in as Mudasir Reyaz (Lead Graph Architect & Neptune Admin)', 'info');
-      });
+      // Authentication state and the profile dropdown are managed by auth.js.
+      // Do not show the old demo-login toast here.
     },
 
     bindHelpModal() {
