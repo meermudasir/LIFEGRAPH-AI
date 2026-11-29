@@ -38,7 +38,11 @@
     },
 
     async init() {
-      await this.checkAuthStatus();
+      const isAuthenticated = await this.checkAuthStatus();
+      if (!isAuthenticated) {
+        window.location.replace('login.html');
+        return;
+      }
       this.bindProfileDropdown();
     },
 
@@ -54,6 +58,7 @@
         if (response.ok) {
           this.currentUser = await response.json();
           this.renderAuthenticatedUser(this.currentUser);
+          return true;
         } else {
           // Unauthenticated or expired session (HTTP 401/403)
           if (response.status === 401 || response.status === 403) {
@@ -61,15 +66,15 @@
             localStorage.removeItem('lifegraph_user');
           }
           this.currentUser = null;
-          this.renderUnauthenticatedState();
+          return false;
         }
       } catch (err) {
         console.warn('[LifeGraph Auth] Could not reach auth status endpoint:', err);
-        // Never trust cached profile data as proof of authentication.
-        // The backend session is the source of truth; on API failure show Guest state.
+        // Fail closed: if the session cannot be verified, do not grant dashboard access.
+        localStorage.removeItem('lifegraph_token');
         localStorage.removeItem('lifegraph_user');
         this.currentUser = null;
-        this.renderUnauthenticatedState();
+        return false;
       }
     },
 
