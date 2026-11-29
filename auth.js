@@ -65,15 +65,10 @@
         }
       } catch (err) {
         console.warn('[LifeGraph Auth] Could not reach auth status endpoint:', err);
-        // Only if network error/offline, fallback to cached state if available
-        const cachedUser = localStorage.getItem('lifegraph_user');
-        if (cachedUser) {
-          try {
-            this.currentUser = JSON.parse(cachedUser);
-            this.renderAuthenticatedUser(this.currentUser);
-            return;
-          } catch (e) {}
-        }
+        // Never trust cached profile data as proof of authentication.
+        // The backend session is the source of truth; on API failure show Guest state.
+        localStorage.removeItem('lifegraph_user');
+        this.currentUser = null;
         this.renderUnauthenticatedState();
       }
     },
